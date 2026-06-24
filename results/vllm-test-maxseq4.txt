@@ -1,0 +1,62 @@
+============================================================
+vLLM Testing
+Model: Qwen3.5-0.8B-FP16-vLLM
+vLLM Params: max-num-seqs 4
+Max Tokens: 500
+============================================================
+
+============================================================
+  SEQUENTIAL: LEMONADE  (10 requests, one at a time)
+============================================================
+  [1]   5.54s |   27+ 500 tok |   90.3 completion tok/s
+  [2]   5.31s |   31+ 500 tok |   94.2 completion tok/s
+  [3]   5.24s |   23+ 500 tok |   95.5 completion tok/s
+  [4]   5.23s |   26+ 500 tok |   95.6 completion tok/s
+  [5]   5.22s |   26+ 500 tok |   95.7 completion tok/s
+  [6]   5.19s |   22+ 500 tok |   96.2 completion tok/s
+  [7]   5.24s |   25+ 500 tok |   95.4 completion tok/s
+  [8]   5.23s |   22+ 500 tok |   95.6 completion tok/s
+  [9]   5.25s |   27+ 500 tok |   95.2 completion tok/s
+  [10]   5.26s |   31+ 500 tok |   95.1 completion tok/s
+  ── wall 52.72s | 5000 completion tokens | 94.8 tok/s aggregate
+
+============================================================
+  SIMULTANEOUS: LEMONADE  (10 requests, all at once)
+============================================================
+  [1]   6.46s |   27+ 500 tok |   77.3 completion tok/s
+  [2]  12.92s |   31+ 500 tok |   38.7 completion tok/s
+  [3]   6.49s |   23+ 500 tok |   77.0 completion tok/s
+  [4]   6.49s |   26+ 500 tok |   77.0 completion tok/s
+  [5]  12.94s |   26+ 500 tok |   38.6 completion tok/s
+  [6]   6.49s |   22+ 500 tok |   77.1 completion tok/s
+  [7]  12.94s |   25+ 500 tok |   38.6 completion tok/s
+  [8]  12.94s |   22+ 500 tok |   38.6 completion tok/s
+  [9]  18.90s |   27+ 500 tok |   26.5 completion tok/s
+  [10]  18.89s |   31+ 500 tok |   26.5 completion tok/s
+  ── wall 18.91s | 5000 completion tokens | 264.4 tok/s aggregate
+
+============================================================
+  SIMULTANEOUS: LITELLM  (10 requests, all at once)
+============================================================
+  [1]  13.01s |   27+ 500 tok |   38.4 completion tok/s
+  [2]  18.97s |   31+ 500 tok |   26.4 completion tok/s
+  [3]   6.51s |   23+ 500 tok |   76.8 completion tok/s
+  [4]  12.98s |   26+ 500 tok |   38.5 completion tok/s
+  [5]  18.96s |   26+ 500 tok |   26.4 completion tok/s
+  [6]   6.51s |   22+ 500 tok |   76.8 completion tok/s
+  [7]  13.00s |   25+ 500 tok |   38.5 completion tok/s
+  [8]   6.51s |   22+ 500 tok |   76.8 completion tok/s
+  [9]   6.48s |   27+ 500 tok |   77.1 completion tok/s
+  [10]  13.00s |   31+ 500 tok |   38.5 completion tok/s
+  ── wall 18.98s | 5000 completion tokens | 263.5 tok/s aggregate
+
+============================================================
+  SUMMARY
+============================================================
+                           Wall    Tokens   Agg tok/s
+  Sequential             52.72s      5000       94.8
+  Simultaneous           18.91s      5000      264.4
+  Simultaneous (LiteLLM)   18.98s      5000      263.5
+
+  Wall-time speedup  : 2.79x
+  Throughput speedup : 2.79x
